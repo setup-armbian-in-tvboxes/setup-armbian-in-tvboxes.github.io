@@ -62,9 +62,9 @@ Você pode [baixar a imagem do Armbian](https://drive.google.com/file/d/1z26f3gc
 4. Aguarde o processo de **boot** — pode levar alguns minutos.
 5. Utilize o **cabo HDMI original** da TV Box para garantir compatibilidade.
 
-<p class="alerta" role="note">⚠️  Durante essa fase, a imagem pode piscar ou apresentar **pixels verdes**. Isso é **normal** e esperado.</p>
+<p class="alerta" role="note">⚠️  Durante essa fase, a imagem pode piscar ou apresentar <strong>pixels verdes</strong>. Isso é <strong>normal</strong> e esperado.</p>
 
-<p class="alerta" role="note">🔌 Conecte um **teclado USB** na porta da TV Box para facilitar a navegação.</p>
+<p class="alerta" role="note">🔌 Conecte um <strong>teclado USB</strong> na porta da TV Box para facilitar a navegação.</p>
 
 ---
 
@@ -542,7 +542,7 @@ CMD java $JAVA_OPTS -jar app.jar $LOGS_ENDPOINT $METRICS_ENDPOINT $SPANS_ENDPOIN
 - [OpenTelemetry](https://opentelemetry.io/)  
 - [Maven](https://maven.apache.org/)  
 - [Docker](https://docs.docker.com/)  
-- Lavender JRE Image [(ghcr.io in Bing)](https://www.bing.com/search?q="https%3A%2F%2Fghcr.io%2Fretrodaredevil%2Flavender-jre")
+- Lavender JRE Image [buscar no Bing](https://www.bing.com/search?q="https%3A%2F%2Fghcr.io%2Fretrodaredevil%2Flavender-jre")
 
 
 --- 
