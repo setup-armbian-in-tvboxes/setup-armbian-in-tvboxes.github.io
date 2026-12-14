@@ -58,6 +58,7 @@
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { border-collapse: collapse; width: 100%; }
     th, td { border: 1px solid #29292e; padding: .5rem .75rem; text-align: left; }
+    .pix-qr { width: 180px; max-width: 60vw; background: #fff; padding: 8px; border-radius: 8px; }
     footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #29292e; color: #a1a1aa; font-size: .92rem; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     @media (max-width: 480px) {
@@ -98,7 +99,7 @@
     {{ if or .pixKey .sponsorsUrl }}
     <section aria-label="Apoie o guia">
       <p><strong>O guia funcionou?</strong> Apoie a manutenção:</p>
-      {{ with .pixKey }}<p>Pix: <code id="pix-key">{{ . }}</code> <button type="button" class="copy-btn" data-copy-pix>Copiar chave Pix</button></p>{{ end }}
+      {{ with .pixKey }}<figure><img class="pix-qr" src="/images/pix-qrcode.png" alt="QR Code Pix para apoiar o guia Setup Armbian for TV Boxes" width="180" height="180" loading="lazy" decoding="async"><figcaption>Escaneie o QR Code Pix para apoiar</figcaption></figure><p>Pix: <code id="pix-key">{{ . }}</code> <button type="button" class="copy-btn" data-copy-pix>Copiar chave Pix</button></p>{{ end }}
       {{ with .sponsorsUrl }}<p><a href="{{ . }}" rel="noopener">Apoiar via GitHub Sponsors</a></p>{{ end }}
     </section>
     {{ end }}
