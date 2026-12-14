@@ -19,6 +19,8 @@ Inclui guia extra para executar ambiente nodejs e java via docker
 
 ## ⚠️ Requisitos importantes
 
+<p class="alerta" role="note"><strong>Divulgação de afiliado:</strong> os links de compra desta seção são de afiliado. Se você comprar por eles, o projeto pode receber uma comissão, sem custo adicional para você.</p>
+
 - **Adaptador de cartão SD para USB**  
   Certifique-se de possuir um adaptador compatível. Você pode [comprar o adaptador SD para USB](https://mercadolivre.com/sec/2trNZa2).
 

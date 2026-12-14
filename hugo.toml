@@ -12,3 +12,7 @@ title = 'Setup Armbian for TV Boxes'
 
 [markup.goldmark.renderer]
   unsafe = true
+
+[params.monetization]
+  adsenseClient = ''
+  adsenseSlotFooter = ''

@@ -85,10 +85,25 @@
     {{ .Content }}
   </main>
   <footer>
+    {{ with .Site.Params.monetization }}
+    {{ if and .adsenseClient .adsenseSlotFooter }}
+    <aside aria-label="Publicidade">
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ .adsenseClient }}" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="{{ .adsenseClient }}" data-ad-slot="{{ .adsenseSlotFooter }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+    {{ end }}
+    {{ end }}
+    <p>Links de compra marcados como afiliado podem gerar comissão para o projeto, sem custo adicional para você.</p>
     <p>Guia documentado para TV box Rockchip RK3229. Outros chips exigem imagem apropriada do Armbian e teste próprio antes da instalação na memória interna.</p>
   </footer>
   <p class="visually-hidden" role="status" aria-live="polite" id="copy-status"></p>
   <script>
+    document.querySelectorAll('a[data-affiliate]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (window.gtag) gtag('event', 'affiliate_click', { affiliate: a.dataset.affiliate, link_url: a.href });
+      });
+    });
     document.querySelectorAll('.codeblock').forEach(function (block) {
       var pre = block.querySelector('pre');
       var code = block.querySelector('code');
