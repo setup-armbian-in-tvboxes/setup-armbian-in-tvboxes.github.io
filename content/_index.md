@@ -1,5 +1,6 @@
 ---
-title: "🌌 Setup Armbian for Tvboxes "
+title: "Setup Armbian for TV Boxes"
+description: "Guia prático em português para instalar Armbian em TV box Rockchip RK3229 com multitool, SSH e autologin."
 date: 2026-07-20
 draft: false
 ---
@@ -13,41 +14,41 @@ Inclui guia extra para executar ambiente nodejs e java via docker
 É possível seguir a documentação de instalação com outros chips (amlogic, allwinner e etc), porem é necessario efetuar o teste com imagens apropriadas do armbian.
 
 
-![lab](static/images/image.jpg)
-![screen](static/images/screen.png)
-
+![Terminal do Armbian v25.11 rodando em uma rk322x-box, com uso de memória, temperatura da CPU e comandos de configuração](images/screen.png)
 
 
 ## ⚠️ Requisitos importantes
 
 - **Adaptador de cartão SD para USB**  
-  Certifique-se de possuir um adaptador compatível. Você pode comprá-lo [aqui](https://mercadolivre.com/sec/2trNZa2).
+  Certifique-se de possuir um adaptador compatível. Você pode [comprar o adaptador SD para USB](https://mercadolivre.com/sec/2trNZa2).
 
 - **Cartão SD com no mínimo 32GB**  
-  É necessário um cartão com essa capacidade mínima. Você pode comprá-lo [aqui](https://mercadolivre.com/sec/2mhNMv8).
+  É necessário um cartão com essa capacidade mínima. Você pode [comprar o cartão SD de 32GB](https://mercadolivre.com/sec/2mhNMv8).
 
 - **Patch Cord CAT6**
-  É necessário um patch cord para conexao estavel. Você pode comprá-lo [aqui](https://mercadolivre.com/sec/23CxYAc).
+  É necessário um patch cord para conexao estavel. Você pode [comprar o patch cord CAT6](https://mercadolivre.com/sec/23CxYAc).
 
 - **Tv Box**
-  É necessário uma tv box com rockchip. Você pode comprá-lo [aqui](https://mercadolivre.com/sec/1mjuZgN).
-
+  É necessário uma tv box com rockchip. Você pode [comprar a TV box Rockchip](https://mercadolivre.com/sec/1mjuZgN).
 
 
 ---
 
 ## 🛠️ Etapa 1: Gravar o Multitool no cartão SD
 
-Você pode baixa-lo [aqui](https://drive.google.com/file/d/1UM3QCPTrssl8O-zXluTxHpnQnYGcVb8v/view?usp=drive_link).
+Você pode [baixar o multitool](https://drive.google.com/file/d/1UM3QCPTrssl8O-zXluTxHpnQnYGcVb8v/view?usp=drive_link).
 
+
+<p class="alerta" role="note"><strong>⚠️ Atenção:</strong> o <code>dd</code> apaga o dispositivo de destino. Confira com <code>lsblk</code> que <code>/dev/sda</code> é o cartão SD antes de executar e ajuste o caminho da imagem.</p>
 
 ```bash
-sudo unxz -c /home/elima/Downloads/armbian/multitool_f.img.xz | sudo dd of=/dev/sda bs=4M status=progress conv=fsync
+sudo unxz -c ~/Downloads/armbian/multitool_f.img.xz \
+  | sudo dd of=/dev/sda bs=4M status=progress conv=fsync
 ```
 
 Agora mova a imagem do armbian para a pasta images.
-Você pode baixa-la [aqui](https://drive.google.com/file/d/1z26f3gcbvdLBqoJSw0vjzBaQc-UQVOQ0/view?usp=drive_link).
-#### ⚠️ Se houver erro ao mover a imagem para a pasta images, desmonte o disco e expanda a partição MULTITOOL.
+Você pode [baixar a imagem do Armbian](https://drive.google.com/file/d/1z26f3gcbvdLBqoJSw0vjzBaQc-UQVOQ0/view?usp=drive_link).
+<p class="alerta" role="note">⚠️ Se houver erro ao mover a imagem para a pasta images, desmonte o disco e expanda a partição MULTITOOL.</p>
 
 ---
 
@@ -61,9 +62,9 @@ Você pode baixa-la [aqui](https://drive.google.com/file/d/1z26f3gcbvdLBqoJSw0vj
 4. Aguarde o processo de **boot** — pode levar alguns minutos.
 5. Utilize o **cabo HDMI original** da TV Box para garantir compatibilidade.
 
-#### ⚠️  Durante essa fase, a imagem pode piscar ou apresentar **pixels verdes**. Isso é **normal** e esperado.
+<p class="alerta" role="note">⚠️  Durante essa fase, a imagem pode piscar ou apresentar **pixels verdes**. Isso é **normal** e esperado.</p>
 
-#### 🔌 Conecte um **teclado USB** na porta da TV Box para facilitar a navegação.
+<p class="alerta" role="note">🔌 Conecte um **teclado USB** na porta da TV Box para facilitar a navegação.</p>
 
 ---
 
@@ -72,6 +73,8 @@ Você pode baixa-la [aqui](https://drive.google.com/file/d/1z26f3gcbvdLBqoJSw0vj
 ### Instruções passo a passo
 
 1. Use a **seta para baixo** até o fim do contrato e pressione **Enter**.
+
+<p class="alerta" role="note"><strong>⚠️ Atenção:</strong> <strong>Erase flash</strong> e <strong>Burn image to flash</strong> apagam o firmware atual da TV box. Só continue com a imagem correta para o RK3229.</p>
 
 2. No menu de opções, selecione:
 
@@ -100,14 +103,14 @@ Você pode baixa-la [aqui](https://drive.google.com/file/d/1z26f3gcbvdLBqoJSw0vj
    - Teclado USB
    - **Cartão SD**
 
-#### ⚠️⚠️⚠️ Remover o cartao irá manter o multitool e armbian para utilizar em outra tv box, caso nao remova-o, o armbian utilizará como um disco com ponto de montagem. ⚠️⚠️⚠️
+<p class="alerta" role="note">⚠️⚠️⚠️ Remover o cartao irá manter o multitool e armbian para utilizar em outra tv box, caso nao remova-o, o armbian utilizará como um disco com ponto de montagem. ⚠️⚠️⚠️</p>
 
 
 2. **Insira o cabo de rede RJ45** na porta Ethernet da TV Box.
 
 3. **Reconecte o teclado** na porta usb.
 
-3. **Reconecte a fonte de energia** para ligar a TV Box.
+4. **Reconecte a fonte de energia** para ligar a TV Box.
 
 ⏳ **Aguarde o carregamento do Armbian.**
 
@@ -122,7 +125,7 @@ Você pode baixa-la [aqui](https://drive.google.com/file/d/1z26f3gcbvdLBqoJSw0vj
 
 ---
 
-## 🔐 Etapa 7: Acesso via SSH e ajustes finais
+## 🔐 Etapa 6: Acesso via SSH e ajustes finais
 
 Após reiniciar o dispositivo:
 
@@ -136,7 +139,7 @@ ssh usuario@ip-local
 ---
 
 
-## 🔓 Etapa 8: Configurar Autologin
+## 🔓 Etapa 7: Configurar Autologin
 Essa parte e necessaria para quando ocorrer reboot do sistema.
 
 ### 📁 Criar diretório e editar arquivo de configuração
@@ -151,9 +154,9 @@ sudo nano /etc/systemd/system/getty@tty1.service.d/autologin.conf
 
 ### 📄 Conteudo do arquivo 
 
-#### Coloque o nome do seu usuario.
+<p class="alerta" role="note">Coloque o nome do seu usuário no lugar de <code>seu-usuario</code>.</p>
 
-```bash
+```ini
 [Service]
 ExecStart=
 ExecStart=-/sbin/agetty --autologin seu-usuario --noclear %I $TERM
@@ -162,7 +165,7 @@ ExecStart=-/sbin/agetty --autologin seu-usuario --noclear %I $TERM
 
 ---
 
-## ✅ Etapa 9: Finalização
+## ✅ Etapa 8: Finalização
 
 Agora você pode:
 
@@ -179,7 +182,6 @@ Agora você pode:
 ⚠️ Certifique-se qual o ponto de montagem do seu disco, se necessario altere o path
 
 ```bash
-
 sudo apt install -y ntfs-3g
 
 sudo lsblk
@@ -190,7 +192,6 @@ ls -ld /mnt/sda
 sudo chown -R $USER:$USER /mnt/sda
 
 df -h
-
 ```
 
 Dica: Voce pode autoatizar a montagem no crontab com a diretiva reboot
@@ -207,7 +208,6 @@ Dica: Voce pode autoatizar a montagem no crontab com a diretiva reboot
 
 
 ❤️ Feito! Sua TV Box com RK3229 está pronta para rodar Armbian com acesso remoto via SSH. 😎
-
 
 
 ---
@@ -229,25 +229,24 @@ Whether you're self-hosting a dashboard, API, or static site, this setup ensures
 
 
 Run these commands to create the folder where Nginx will live.
-```
+```bash
 mkdir proxy
 cd proxy
 ```
 
 Run these commands to creates folder structure
-```
+```bash
 mkdir /html
 mkdir -p /etc/nginx/conf.d
 mkdir -p /etc/ssl/certs
-
 ```
 Go to certs folder
-```
+```bash
 cd /etc/ssl/certs
 ```
 
 Run tailscale command to generate ssl certificate for your domain machine
-```
+```bash
 sudo tailscale cert machineName.tailID.ts.net
 ```
 
@@ -255,7 +254,7 @@ sudo tailscale cert machineName.tailID.ts.net
 
 This is the docker compose file that creates a nginx container, save it inside proxy folder.
 /proxy/docker-compose.yml
-```
+```yaml
 version: "3.9"
 
 networks:
@@ -274,13 +273,11 @@ services:
       - ./etc/nginx/conf.d:/etc/nginx/conf.d
       - ./etc/nginx/default.conf:/etc/nginx/default.conf
       - ./etc/ssl/certs:/etc/ssl/certs
-
 ```
-
 
 
 Put this file at /etc/nginx/default.conf
-```
+```nginx
 user  nginx;
 worker_processes auto;
 pid /run/nginx.pid;
@@ -307,13 +304,11 @@ http {
     include /conf.d/*.conf;
 
 }
-
 ```
-
 
 
 Put this file at /etc/nginx/conf.d/default.conf
-```
+```nginx
 server {
     listen 80;
     server_name machineName.tailID.ts.net;
@@ -361,11 +356,10 @@ server {
 
     
 }
-
 ```
 
 At proxy folder's
-```
+```bash
 sudo tailscale up
 docker compose up -d
 curl -vk machineName.tailID.ts.net
@@ -373,19 +367,19 @@ curl -vk machineName.tailID.ts.net
 
 ---
 
-# dockerfile-jdk21-for-armv7
+## dockerfile-jdk21-for-armv7
 
 
-# ☕ Aplicação Java com Maven e Docker
+## ☕ Aplicação Java com Maven e Docker
 
 Este projeto demonstra como construir e executar uma aplicação **Java (Spring Boot)** em um container Docker utilizando a imagem [`lavender-jre`](https://ghcr.io/retrodaredevil/lavender-jre).  
 O processo é dividido em duas fases: **build** (compilação com Maven) e **runtime** (execução do JAR).
 
 ---
 
-## 📦 Estrutura do Dockerfile
+### 📦 Estrutura do Dockerfile
 
-### 1. Fase de Build (`builder`)
+#### 1. Fase de Build (`builder`)
 - **Imagem base**: `ghcr.io/retrodaredevil/lavender-jre:21-ubuntu-noble`
 - Instala:
   - `openjdk-21-jdk`
@@ -400,18 +394,18 @@ O processo é dividido em duas fases: **build** (compilação com Maven) e **run
   - `.env`
   - `logback.xml`
 - Compila o projeto:
-  ```dockerfile
+  ```bash
   mvn clean package -DskipTests -q
   ```
 - Resultado: JAR gerado em `/app/target/`.
 
 ---
 
-### 2. Fase de Runtime (`runtime`)
+#### 2. Fase de Runtime (`runtime`)
 - Usa novamente a imagem `lavender-jre`.
 - Copia o JAR gerado para `/app/app.jar`.
 - Define permissões de execução:
-  ```dockerfile
+  ```bash
   chmod +x app.jar
   ```
 
@@ -445,14 +439,14 @@ O processo é dividido em duas fases: **build** (compilação com Maven) e **run
 
 ---
 
-## ▶️ Como usar
+### ▶️ Como usar
 
-### 1. Construir a imagem
+#### 1. Construir a imagem
 ```bash
 docker build -t minha-app-java .
 ```
 
-### 2. Executar o container
+#### 2. Executar o container
 ```bash
 docker run -p 8082:8082 \
   -e SPRING_DATASOURCE_URL="jdbc:postgresql://host:5432/db" \
@@ -461,15 +455,15 @@ docker run -p 8082:8082 \
   minha-app-java
 ```
 
-### 3. Acessar a aplicação
+#### 3. Acessar a aplicação
 Abra no navegador:
-```
+```text
 http://localhost:8082
 ```
 
 ---
 
-## 🛠️ Observabilidade
+### 🛠️ Observabilidade
 
 Este container já está configurado para enviar:
 - **Logs** → `http://192.168.18.135:4318/v1/logs`
@@ -479,7 +473,6 @@ Este container já está configurado para enviar:
 ---
 
 ```dockerfile
-
 # Usa a imagem oficial
 FROM ghcr.io/retrodaredevil/lavender-jre:21-ubuntu-noble AS builder
 
@@ -541,11 +534,10 @@ EXPOSE 8082
 # Comando padrão
 ENV JAVA_OPTS="-XX:+UseSerialGC -Xms64m -Xmx128m -XX:+UseContainerSupport -XX:MaxRAMPercentage=70 -XX:+AlwaysPreTouch -XX:-UseAdaptiveSizePolicy -XX:+DisableExplicitGC"
 CMD java $JAVA_OPTS -jar app.jar $LOGS_ENDPOINT $METRICS_ENDPOINT $SPANS_ENDPOINT
-
 ```
 ---
 
-## 📚 Referências
+### 📚 Referências
 
 - [OpenTelemetry](https://opentelemetry.io/)  
 - [Maven](https://maven.apache.org/)  
@@ -553,20 +545,17 @@ CMD java $JAVA_OPTS -jar app.jar $LOGS_ENDPOINT $METRICS_ENDPOINT $SPANS_ENDPOIN
 - Lavender JRE Image [(ghcr.io in Bing)](https://www.bing.com/search?q="https%3A%2F%2Fghcr.io%2Fretrodaredevil%2Flavender-jre")
 
 
-
-
-
 --- 
-# dockerfile-for-nodejs-on-armv7
+## dockerfile-for-nodejs-on-armv7
 
-# 🚀 Aplicação Node.js com Docker (32 bits)
+## 🚀 Aplicação Node.js com Docker (32 bits)
 
 Este projeto demonstra como construir e executar uma aplicação **Node.js** em um container Docker utilizando a imagem oficial [`arm32v7/node`](https://hub.docker.com/_/node).  
 A aplicação é servida com o pacote [`serve`](https://www.npmjs.com/package/serve) na porta **5173**.
 
 ---
 
-## 📦 Etapas do Dockerfile
+### 📦 Etapas do Dockerfile
 
 1. **Imagem base**
    - Usa `arm32v7/node:22.21.1-bookworm` (compatível com sistemas 32 bits).
@@ -606,34 +595,34 @@ A aplicação é servida com o pacote [`serve`](https://www.npmjs.com/package/se
 ---
 
 
-## ▶️ Como usar
+### ▶️ Como usar
 
-### 1. Construir a imagem
-```dockerfile
+#### 1. Construir a imagem
+```bash
 docker build -t minha-app-node .
 ```
 
-### 2. Executar o container
-```dockerfile
+#### 2. Executar o container
+```bash
 docker run -p 5173:5173 minha-app-node
 ```
 
-### 3. Acessar a aplicação
+#### 3. Acessar a aplicação
 Abra no navegador:
-```
+```text
 http://localhost:5173
 ```
 
 ---
 
-## 🛠️ Scripts disponíveis
+### 🛠️ Scripts disponíveis
 
 - `npm run clean` → limpa arquivos temporários.
 - `npm run build` → gera a versão de produção da aplicação.
 
 ---
 
-## 📌 Observações
+### 📌 Observações
 
 - Este Dockerfile foi projetado para **arquitetura ARM 32 bits**.  
 - Se estiver em ambiente **x86_64**, altere a imagem base para:
@@ -676,27 +665,25 @@ EXPOSE 5173
 
 # Porta padrão
 CMD ["serve", "-s", "dist", "-l", "5173"]
-
 ```
 
 
 ---
 
-## 📚 Referências
+### 📚 Referências
 
 - [Node.js Docker Official Images](https://hub.docker.com/_/node)  
 - [Serve - npm](https://www.npmjs.com/package/serve)  
 - [Documentação do Docker](https://docs.docker.com/)
 
 
-
 ---
 
-## 🐞 Encontrou um Bug?
+### 🐞 Encontrou um Bug?
 
 Se você encontrou algum erro, comportamento inesperado ou tem sugestões de melhoria, sua contribuição é muito bem-vinda!
 
-### Como reportar um problema
+#### Como reportar um problema
 
 1. Acesse a seção de Issues
 2. Clique em **"New Issue"**.

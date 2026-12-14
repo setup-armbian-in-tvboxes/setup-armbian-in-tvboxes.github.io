@@ -1,0 +1,8 @@
+{{- $lang := .Type | default "text" -}}
+<figure class="codeblock">
+  <figcaption>
+    <span class="lang">{{ $lang }}</span>
+    <button type="button" class="copy-btn" data-copy aria-label="Copiar código {{ $lang }}">Copiar</button>
+  </figcaption>
+  {{ transform.Highlight (trim .Inner "\n") $lang .Options }}
+</figure>

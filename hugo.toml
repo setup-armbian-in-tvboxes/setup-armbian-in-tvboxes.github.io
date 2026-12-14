@@ -1,4 +1,14 @@
-baseURL = 'https://github.com/setup-armbian-for-tvbox/setup-armbian-for-tvbox.github.io/'
-languageCode = 'pt-br'
-title = 'setup-armbian-for-tvbox'
-theme = [] # Mantemos vazio para usar o layout customizado abaixo
+baseURL = 'https://setup-armbian-in-tvboxes.github.io/'
+languageCode = 'pt-BR'
+title = 'Setup Armbian for TV Boxes'
+
+[markup.highlight]
+  codeFences = true
+  guessSyntax = false
+  noClasses = true
+  style = 'github-dark'
+  lineNos = false
+  tabWidth = 2
+
+[markup.goldmark.renderer]
+  unsafe = true
