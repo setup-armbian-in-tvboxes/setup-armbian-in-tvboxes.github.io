@@ -1,2 +1,2 @@
 {{- $affiliate := strings.Contains .Destination "mercadolivre.com" -}}
-<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $affiliate }} rel="sponsored noopener" data-affiliate="mercadolivre"{{ else if strings.HasPrefix .Destination "http" }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $affiliate }} rel="sponsored nofollow noopener" data-affiliate="mercadolivre"{{ else if strings.HasPrefix .Destination "http" }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>

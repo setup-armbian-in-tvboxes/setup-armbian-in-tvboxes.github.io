@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} — Setup Armbian for TV Boxes</title>
+  <meta name="description" content="Guia prático em português para instalar Armbian em TV box Rockchip RK3229 com multitool, SSH e autologin.">
+  <meta name="theme-color" content="#121214">
+  <link rel="canonical" href="https://setup-armbian-in-tvboxes.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Setup Armbian for TV Boxes">
+  <meta property="og:description" content="Guia prático em português para instalar Armbian em TV box Rockchip RK3229 com multitool, SSH e autologin.">
+  <meta property="og:url" content="https://setup-armbian-in-tvboxes.github.io/">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WP9DGNKCRW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WP9DGNKCRW');
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #121214; color: #e1e1e6;
+      width: min(720px, 100% - 2rem); margin: 2.5rem auto; padding: 0;
+      line-height: 1.7; overflow-wrap: break-word;
+    }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 10; background: #4ade80; color: #0f0f11; padding: .75rem 1rem; font-weight: 700; border-radius: 0 0 8px 0; }
+    .skip-link:focus { left: 0; }
+    :focus-visible { outline: 3px solid #4ade80; outline-offset: 3px; border-radius: 2px; }
+    h1, h2, h3, h4 { color: #818cf8; margin-top: 1.6em; overflow-wrap: anywhere; }
+    h1 { font-size: clamp(1.65rem, 6vw, 2.3rem); line-height: 1.25; border-bottom: 1px solid #29292e; padding-bottom: .45em; margin-top: 0; }
+    h2 { font-size: clamp(1.3rem, 4.5vw, 1.65rem); line-height: 1.3; }
+    h3 { font-size: 1.18rem; line-height: 1.35; }
+    h4 { font-size: 1.05rem; line-height: 1.4; }
+    a { color: #4ade80; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    strong { color: #fff; }
+    ul, ol { padding-left: 1.45rem; }
+    li { margin-bottom: .5rem; }
+    li > ul, li > ol { margin-top: .5rem; }
+    img { max-width: 100%; height: auto; display: block; border-radius: 8px; margin: 1rem 0; }
+    hr { border: 0; border-top: 1px solid #29292e; margin: 2rem 0; }
+    blockquote { margin: 1rem 0; padding: .25rem 1rem; border-left: 4px solid #6366f1; background: #1a1a1e; border-radius: 0 8px 8px 0; }
+    .alerta { border-left: 4px solid #facc15; background: #202024; padding: .8rem 1rem; border-radius: 0 8px 8px 0; }
+    :not(pre) > code { background: #202024; padding: .15em .4em; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; color: #ff79c6; overflow-wrap: anywhere; }
+    .codeblock { margin: 1.1rem 0; border: 1px solid #29292e; border-radius: 10px; background: #0d0d10; overflow: hidden; }
+    .codeblock figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .45rem .8rem; background: #1a1a1e; border-bottom: 1px solid #29292e; font-size: .82rem; color: #a1a1aa; }
+    .codeblock .lang { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .04em; }
+    .copy-btn { min-height: 44px; min-width: 44px; padding: .45rem .9rem; border: 1px solid #3f3f46; border-radius: 6px; background: #202024; color: #e1e1e6; font: inherit; font-size: .85rem; cursor: pointer; }
+    .copy-btn:hover { background: #29292e; }
+    .highlight { margin: 0; max-width: 100%; }
+    pre { margin: 0; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 1rem; line-height: 1.55; tab-size: 2; background: #0d0d10 !important; }
+    pre code { display: block; background: transparent; padding: 0; border-radius: 0; color: #e1e1e6; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .875rem; white-space: pre; overflow-wrap: normal; word-break: normal; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #29292e; padding: .5rem .75rem; text-align: left; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #29292e; color: #a1a1aa; font-size: .92rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    @media (max-width: 480px) {
+      body { width: calc(100% - 1.5rem); margin: 1.25rem auto; line-height: 1.65; }
+      pre { padding: .8rem; }
+      pre code { font-size: .8125rem; }
+      ul, ol { padding-left: 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    @media (forced-colors: active) { a { color: LinkText; } }
+    @media print {
+      body { width: auto; margin: 0; background: #fff; color: #000; }
+      h1, h2, h3, h4, strong, a { color: #000; }
+      pre, .codeblock, .alerta, blockquote { background: #fff !important; }
+      .skip-link, .copy-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <main id="conteudo">
+    {{ .Content }}
+  </main>
+  <footer>
+    {{ with .Site.Params.monetization }}
+    {{ if and .adsenseClient .adsenseSlotFooter }}
+    <aside aria-label="Publicidade">
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ .adsenseClient }}" crossorigin="anonymous"></script>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="{{ .adsenseClient }}" data-ad-slot="{{ .adsenseSlotFooter }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+    {{ end }}
+    {{ end }}
+    <p>Links de compra marcados como afiliado podem gerar comissão para o projeto, sem custo adicional para você.</p>
+    <p><a href="/privacidade/">Privacidade</a></p>
+    <p>Guia documentado para TV box Rockchip RK3229. Outros chips exigem imagem apropriada do Armbian e teste próprio antes da instalação na memória interna.</p>
+  </footer>
+  <p class="visually-hidden" role="status" aria-live="polite" id="copy-status"></p>
+  <script>
+    document.querySelectorAll('a[data-affiliate]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (window.gtag) gtag('event', 'affiliate_click', { affiliate: a.dataset.affiliate, link_url: a.href });
+      });
+    });
+    document.querySelectorAll('.codeblock').forEach(function (block) {
+      var pre = block.querySelector('pre');
+      var code = block.querySelector('code');
+      var btn = block.querySelector('[data-copy]');
+      if (pre) { pre.setAttribute('tabindex', '0'); pre.setAttribute('aria-label', 'Bloco de código rolável'); }
+      if (!btn || !code) return;
+      btn.addEventListener('click', function () {
+        var text = code.innerText.replace(/\n$/, '');
+        function done() {
+          btn.textContent = 'Copiado';
+          document.getElementById('copy-status').textContent = 'Código copiado';
+          setTimeout(function () { btn.textContent = 'Copiar'; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { selectFallback(); });
+        } else { selectFallback(); }
+        function selectFallback() {
+          var range = document.createRange(); range.selectNodeContents(code);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+          try { document.execCommand('copy'); done(); } catch (e) { /* seleção fica para copiar manual */ }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
