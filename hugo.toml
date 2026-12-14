@@ -16,3 +16,5 @@ title = 'Setup Armbian for TV Boxes'
 [params.monetization]
   adsenseClient = ''
   adsenseSlotFooter = ''
+  pixKey = ''
+  sponsorsUrl = ''

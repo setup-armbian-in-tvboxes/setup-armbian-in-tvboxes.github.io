@@ -94,12 +94,28 @@
     </aside>
     {{ end }}
     {{ end }}
+    {{ with .Site.Params.monetization }}
+    {{ if or .pixKey .sponsorsUrl }}
+    <section aria-label="Apoie o guia">
+      <p><strong>O guia funcionou?</strong> Apoie a manutenção:</p>
+      {{ with .pixKey }}<p>Pix: <code id="pix-key">{{ . }}</code> <button type="button" class="copy-btn" data-copy-pix>Copiar chave Pix</button></p>{{ end }}
+      {{ with .sponsorsUrl }}<p><a href="{{ . }}" rel="noopener">Apoiar via GitHub Sponsors</a></p>{{ end }}
+    </section>
+    {{ end }}
+    {{ end }}
     <p>Links de compra marcados como afiliado podem gerar comissão para o projeto, sem custo adicional para você.</p>
     <p><a href="/privacidade/">Privacidade</a></p>
     <p>Guia documentado para TV box Rockchip RK3229. Outros chips exigem imagem apropriada do Armbian e teste próprio antes da instalação na memória interna.</p>
   </footer>
   <p class="visually-hidden" role="status" aria-live="polite" id="copy-status"></p>
   <script>
+    document.querySelectorAll('[data-copy-pix]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = document.getElementById('pix-key').innerText;
+        if (navigator.clipboard) navigator.clipboard.writeText(key).then(function () { btn.textContent = 'Chave copiada'; });
+        if (window.gtag) gtag('event', 'pix_copy');
+      });
+    });
     document.querySelectorAll('a[data-affiliate]').forEach(function (a) {
       a.addEventListener('click', function () {
         if (window.gtag) gtag('event', 'affiliate_click', { affiliate: a.dataset.affiliate, link_url: a.href });
